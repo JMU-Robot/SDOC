@@ -1,0 +1,43 @@
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+.env
+.env.*
+# Local editor files and temporary outputs
+.vscode/
+.idea/
+.DS_Store
+*.tmp
+*.swp
+*.bak
+# Separately hosted videos
+*.mp4
+*.mov
+*.webm
+# Training and evaluation outputs
+logs/
+ppo_logs/
+runs/
+outputs/
+wandb/
+.neptune/
+*.pt
+*.pth
+*.onnx
+*.log
+/*.csv
+/actor_loss.txt
+/critic_loss.txt
+/mean_deg.txt
+/mean_pitch_deg.txt
+/mean_reward.txt
+/reward.txt
+/success_rate.txt
+/test_*.txt
+/train_log.txt
+/_isaac_sim*

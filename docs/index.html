@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SDOC coordinates balance and navigation through state-dependent reward weighting. A unified recurrent policy controls BalanceBot from simulation to the real world."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>SDOC · Balance and Navigation · IEEE RA-L</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css?v=20261222-zh2" />
+    <script src="script.js?v=20261222-title3" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="navigation" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a class="wordmark" href="#top">SDOC</a>
+        <div class="nav-links">
+          <a href="#overview">Overview</a><a href="#method">Method</a
+          ><a href="#experiments">Experiments</a
+          ><a href="#citation">Citation</a>
+        </div>
+        <div
+          class="language-switch"
+          role="group"
+          aria-label="Language / 语言"
+          hidden
+        >
+          <button
+            type="button"
+            data-language="en"
+            lang="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <span aria-hidden="true">/</span>
+          <button
+            type="button"
+            data-language="zh-CN"
+            lang="zh-CN"
+            aria-pressed="false"
+          >
+            中文
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main">
+      <header class="hero container" id="top">
+        <p class="project-name">SDOC</p>
+        <h1>
+          State-Dependent Objective Coordination for
+          <span>End-to-End Balance and Navigation</span>
+        </h1>
+        <p class="authors">
+          <span>Xuhao Huang</span><span>Xitao Xu</span><span>Yuxin Zheng</span
+          ><span>Yunfan Ren</span><span>Zheng Gong</span>
+        </p>
+        <p class="venue">
+          IEEE Robotics and Automation Letters (RA-L) <span>· Accepted</span>
+        </p>
+        <div class="hero-links">
+          <a class="button primary" href="https://arxiv.org/abs/2610.29142"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 3H6v18h12V7zM14 3v5h5M9 12h6M9 16h6" /></svg
+            >Paper</a
+          >
+          <a class="button" href="https://github.com/JMU-Robot/SDOC"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16" /></svg
+            >Code</a
+          >
+          <a class="button" href="#videos"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m8 4 12 8-12 8z" /></svg
+            >Video</a
+          >
+        </div>
+      </header>
+
+      <section
+        class="section container"
+        id="overview"
+        aria-labelledby="overview-title"
+      >
+        <div class="section-heading">
+          <h2 id="overview-title">Overview</h2>
+        </div>
+        <div class="research-story">
+          <div>
+            <h3>Why coordination matters</h3>
+            <p>
+              Balance recovery and goal-directed navigation act through the same
+              wheel torques. A motion that advances toward the goal can make
+              stabilization harder, while recovering balance can interrupt
+              navigation. Their relative priority therefore depends on the
+              robot’s current attitude.
+            </p>
+          </div>
+          <div>
+            <h3>Why fixed weights are limited</h3>
+            <p>
+              A large fixed balance weight can be overly conservative near
+              upright; a small one can provide insufficient stabilization as the
+              robot tilts. The motivation is to adapt the balance–navigation
+              trade-off to the state, rather than use one fixed compromise
+              throughout motion.
+            </p>
+          </div>
+          <div>
+            <h3>Our idea</h3>
+            <p>
+              SDOC uses pitch magnitude to set complementary balance and
+              navigation reward weights during training. Near upright, it gives
+              navigation more relative importance; with greater attitude
+              deviation, it emphasizes balance. These coordinated rewards train
+              one recurrent PPO policy for both objectives.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section-tinted"
+        id="method"
+        aria-labelledby="method-title"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="method-title">Method</h2>
+            <p>
+              Adapt the training reward to the robot’s attitude. Deploy a single
+              policy.
+            </p>
+          </div>
+          <div class="research-story">
+            <div>
+              <h3>From training to deployment</h3>
+              <p>
+                The coordination coefficient shapes the training reward, while
+                the actor learns a direct mapping from onboard observations to
+                wheel torques. Simulation training includes execution delay,
+                noisy and asynchronous observations, and dynamics uncertainty.
+                The trained actor is then transferred directly to BalanceBot
+                without policy adaptation.
+              </p>
+            </div>
+          </div>
+          <figure class="paper-figure">
+            <a
+              class="zoom-image"
+              href="images/fig2.png"
+              aria-label="Enlarge the training and deployment framework"
+              ><img
+                src="images/fig2.png"
+                width="1605"
+                height="854"
+                alt="SDOC framework connecting simulation, state-dependent reward fusion, recurrent policy training and onboard deployment."
+                decoding="async"
+                fetchpriority="high"
+            /></a>
+            <figcaption>
+              <strong>Training to deployment</strong> State-dependent reward
+              coordination shapes learning in simulation. The trained actor uses
+              onboard observations to control the physical robot.
+            </figcaption>
+          </figure>
+          <div class="method-explanation">
+            <div>
+              <h3>A pitch-dependent balance weight</h3>
+              <p>
+                For pitch angle θ in radians, the coordination coefficient is
+              </p>
+              <div
+                class="equation"
+                aria-label="Beta of s equals clip of absolute theta divided by pi over two, between zero and one"
+              >
+                β(s) = clip<span class="math-parens">(</span
+                ><span class="fraction"><span>|θ|</span><span>π/2</span></span
+                >, 0, 1<span class="math-parens">)</span>
+              </div>
+              <p>
+                Balance and navigation rewards receive weights
+                <strong>β(s)</strong> and <strong>1 − β(s)</strong>,
+                respectively. Safety-related penalties are added separately.
+              </p>
+            </div>
+            <dl class="weight-notes">
+              <div>
+                <dt>Near upright</dt>
+                <dd>
+                  Navigation receives greater relative weight, encouraging
+                  progress toward the goal.
+                </dd>
+              </div>
+              <div>
+                <dt>Greater attitude deviation</dt>
+                <dd>
+                  Balance receives greater relative weight, prioritizing
+                  stabilization.
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="paper-figure coordination-figure">
+            <a
+              class="zoom-image"
+              href="images/fig3.png"
+              aria-label="Enlarge the objective coordination diagram"
+              ><img
+                src="images/fig3.png"
+                width="1588"
+                height="724"
+                alt="Pitch magnitude determines complementary balance and navigation reward weights before the reinforcement learning update."
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>
+              <strong>Reward-level coordination</strong> As pitch magnitude
+              increases, the balance weight rises and the navigation weight
+              falls.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="section container"
+        id="robot"
+        aria-labelledby="robot-title"
+      >
+        <div class="section-heading">
+          <h2 id="robot-title">Robot Platform</h2>
+          <p>
+            A team-designed two-wheeled balancing robot, studied in simulation
+            and on hardware.
+          </p>
+        </div>
+        <figure class="paper-figure">
+          <a
+            class="zoom-image"
+            href="images/fig7.png"
+            aria-label="Enlarge the BalanceBot experiments"
+            ><img
+              src="images/fig7.png"
+              width="1470"
+              height="730"
+              alt="BalanceBot trajectories in paired simulation and real-world layouts, followed by trials with unseen layouts, moving obstacles and external disturbances."
+              loading="lazy"
+              decoding="async"
+          /></a>
+          <figcaption>
+            <strong>From simulated layouts to physical environments</strong>
+            Matched simulation and hardware trials are shown above; unseen
+            layouts, moving obstacles and external disturbances are shown below.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section
+        class="section section-tinted"
+        id="experiments"
+        aria-labelledby="experiments-title"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="experiments-title">Experiments</h2>
+          </div>
+          <div class="videos" id="videos">
+            <figure class="video-figure">
+              <video
+                controls
+                playsinline
+                muted
+                preload="metadata"
+                aria-label="Generalization and dynamic obstacle avoidance"
+              >
+                <source src="SDOC_1.mp4" type="video/mp4" />
+                <a href="SDOC_1.mp4">Open the generalization video</a>
+              </video>
+              <figcaption>
+                Generalization &amp; dynamic obstacle avoidance
+              </figcaption>
+            </figure>
+            <figure class="video-figure">
+              <video
+                controls
+                playsinline
+                muted
+                preload="metadata"
+                aria-label="Simulation and hardware experiments"
+              >
+                <source src="SDOC_2.mp4" type="video/mp4" />
+                <a href="SDOC_2.mp4">Open the simulation and hardware video</a>
+              </video>
+              <figcaption>Simulation &amp; hardware</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section-tinted"
+        id="citation"
+        aria-labelledby="citation-title"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="citation-title">Citation</h2>
+          </div>
+          <div class="code-block citation-block">
+            <button class="copy-button" data-copy="bibtex" hidden>
+              Copy BibTeX
+            </button>
+            <pre><code id="bibtex">@misc{huang2026sdoc,
+  title         = {State-Dependent Objective Coordination for End-to-End Balance and Navigation},
+  author        = {Huang, Xuhao and Xu, Xitao and Zheng, Yuxin and Ren, Yunfan and Gong, Zheng},
+  year          = {2026},
+  eprint        = {2610.29142},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2610.29142}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="container footer">
+      <div>
+        <strong>SDOC</strong>
+        <p>IEEE Robotics and Automation Letters · Accepted</p>
+      </div>
+      <div>
+        <a href="https://github.com/JMU-Robot/SDOC">GitHub</a
+        ><a href="https://arxiv.org/abs/2610.29142">Paper</a
+        ><a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog class="image-dialog" aria-label="Enlarged research figure">
+      <button class="dialog-close" aria-label="Close enlarged figure">
+        Close ×</button
+      ><img alt="" />
+    </dialog>
+    <p
+      class="visually-hidden"
+      id="copy-status"
+      role="status"
+      aria-live="polite"
+    ></p>
+  </body>
+</html>
