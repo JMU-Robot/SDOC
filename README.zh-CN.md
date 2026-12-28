@@ -12,13 +12,21 @@
 
 匹配场景下的仿真与实物对比，以及陌生布局、动态障碍物和外部扰动下的实验。
 
-### 仿真与实物对比
+### 仿真与实物对比 — SDOC_1
 
-<img src="docs/demos/simulation.webp" alt="仿真与实物对比" width="704" height="396">
+仿真与实物实验的并排对比（约 37 秒）。
 
-### 泛化与动态避障
+[<img src="docs/demos/simulation.webp" alt="SDOC_1 预览：仿真与实物对比" width="704" height="396">](https://jmu-robot.github.io/SDOC/SDOC_1.mp4?v=5470d704789f)
 
-<img src="docs/demos/generalization.webp" alt="泛化与动态避障" width="704" height="396">
+[观看完整视频](https://jmu-robot.github.io/SDOC/SDOC_1.mp4?v=5470d704789f)
+
+### 传感器安装、泛化与避障 — SDOC_2
+
+开头介绍相机、LiDAR 的安装位置与感知覆盖范围，随后展示陌生环境、外部扰动和动态避障实验（约 68 秒）。
+
+[<img src="docs/demos/generalization.webp" alt="SDOC_2 预览：传感器安装、泛化与避障" width="704" height="396">](https://jmu-robot.github.io/SDOC/SDOC_2.mp4?v=45769a5bde02)
+
+[观看完整视频](https://jmu-robot.github.io/SDOC/SDOC_2.mp4?v=45769a5bde02)
 
 ## 研究概述
 
@@ -60,7 +68,7 @@ $$
 | 依赖 | 版本 |
 |---|---|
 | Python | 3.10 |
-| NVIDIA Isaac Sim | 4.2.0|
+| NVIDIA Isaac Sim | 4.2.0 |
 | NVIDIA Isaac Lab | 1.2.0 |
 | PyTorch | 2.4.0+cu121 |
 | NumPy | 1.26.4 |
@@ -72,7 +80,7 @@ $$
 
 2. 确认仓库中的 [balancebot.usd](Project/assets/balancebot.usd) 已完整下载，该模型随源码提供。
 
-3. 在Isaacsim 4.2.0环境中，执行以下命令安装本地扩展及相关依赖：
+3. 在 Isaac Sim 4.2.0 环境中，执行以下命令安装本地扩展及相关依赖：
 
    ```bash
    ./isaaclab.sh -i

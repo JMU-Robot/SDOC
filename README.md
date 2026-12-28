@@ -12,13 +12,21 @@
 
 Simulation and hardware comparisons in matched layouts, followed by trials with unseen layouts, moving obstacles and external disturbances.
 
-### Simulation and hardware
+### Simulation and hardware — SDOC_1
 
-<img src="docs/demos/simulation.webp" alt="Simulation and hardware" width="704" height="396">
+Side-by-side simulation and hardware experiments (37 seconds).
 
-### Generalization and dynamic obstacle avoidance
+[<img src="docs/demos/simulation.webp" alt="Preview of SDOC_1: simulation and hardware experiments" width="704" height="396">](https://jmu-robot.github.io/SDOC/SDOC_1.mp4?v=5470d704789f)
 
-<img src="docs/demos/generalization.webp" alt="Generalization and dynamic obstacle avoidance" width="704" height="396">
+[Watch the full video](https://jmu-robot.github.io/SDOC/SDOC_1.mp4?v=5470d704789f)
+
+### Sensor setup, generalization and obstacle avoidance — SDOC_2
+
+Starts with the camera and LiDAR mounting positions and sensing coverage, followed by unseen environments, external disturbances and dynamic obstacle avoidance (68 seconds).
+
+[<img src="docs/demos/generalization.webp" alt="Preview of SDOC_2: sensor setup, generalization and obstacle avoidance" width="704" height="396">](https://jmu-robot.github.io/SDOC/SDOC_2.mp4?v=45769a5bde02)
+
+[Watch the full video](https://jmu-robot.github.io/SDOC/SDOC_2.mp4?v=45769a5bde02)
 
 ## Overview
 
