@@ -169,7 +169,7 @@ while (walker.nextNode()) {
   const node = walker.currentNode;
   if (
     node.parentElement.closest(
-      "script, svg, code, [data-copy], #copy-status, .language-switch",
+      "script, svg, code, [translate='no'], [data-copy], #copy-status, .language-switch",
     )
   )
     continue;

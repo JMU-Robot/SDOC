@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#ffffff" />
     <title>SDOC · Balance and Navigation · IEEE RA-L</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="style.css?v=20261228-type1" />
-    <script src="script.js?v=20261228-type1" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261228-readme3" />
+    <script src="script.js?v=20261228-readme3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -51,23 +51,13 @@
     </nav>
     <main id="main">
       <header class="hero container" id="top">
-        <p class="project-name">SDOC</p>
-        <h1>
-          State-Dependent Objective Coordination for End-to-End
-          <span>Balance and Navigation</span>
-        </h1>
-        <p class="authors">
-          <span>Xuhao Huang<sup>1</sup></span>
-          <span>Xitao Xu<sup>2</sup></span>
-          <span>Yuxin Zheng<sup>1</sup></span>
-          <span>Yunfan Ren<sup>3</sup></span>
-          <span>Zheng Gong<sup>1,*</sup></span>
-        </p>
-        <p class="affiliations">
-          <span><sup>1</sup> College of Computer Engineering, Jimei University</span>
-          <span><sup>2</sup> Tianfu Jiangxi Laboratory</span>
-          <span><sup>3</sup> Tongji University</span>
-        </p>
+        <h1 class="publication-title" translate="no"><em>State-Dependent Objective Coordination for End-to-End Balance and Navigation</em></h1>
+        <h3 class="authors" translate="no"><em>Xuhao Huang<sup>1</sup>, Xitao Xu<sup>2</sup>, Yuxin Zheng<sup>1</sup>, Yunfan Ren<sup>3</sup>, Zheng Gong<sup>1,*</sup></em></h3>
+        <p class="affiliations" translate="no"><em>
+        <sup>1</sup> College of Computer Engineering, Jimei University<br>
+        <sup>2</sup> Tianfu Jiangxi Laboratory<br>
+        <sup>3</sup> Tongji University
+        </em></p>
         <p class="venue">
           IEEE Robotics and Automation Letters (RA-L) <span>· Accepted</span>
         </p>
@@ -187,13 +177,21 @@
                 class="equation"
                 aria-label="Beta of s equals clip of absolute theta divided by pi over two, between zero and one"
               >
-                β(s) = clip<span class="math-parens">(</span
-                ><span class="fraction"><span>|θ|</span><span>π/2</span></span
-                >, 0, 1<span class="math-parens">)</span>
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                  <mrow>
+                    <mi>β</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo>
+                    <mi mathvariant="normal">clip</mi><mo>(</mo>
+                    <mfrac>
+                      <mrow><mo>|</mo><mi>θ</mi><mo>|</mo></mrow>
+                      <mrow><mi>π</mi><mo>/</mo><mn>2</mn></mrow>
+                    </mfrac>
+                    <mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo>
+                  </mrow>
+                </math>
               </div>
               <p>
                 Balance and navigation rewards receive weights
-                <strong>β(s)</strong> and <strong>1 − β(s)</strong>,
+                <span class="inline-math"><i>β</i>(<i>s</i>)</span> and <span class="inline-math">1 − <i>β</i>(<i>s</i>)</span>,
                 respectively. Safety-related penalties are added separately.
               </p>
             </div>
