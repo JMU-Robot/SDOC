@@ -24,8 +24,8 @@ const chinese = {
   Paper: "论文",
   Code: "代码",
   Video: "视频",
-  "State-Dependent Objective Coordination for": "面向端到端平衡与导航的",
-  "End-to-End Balance and Navigation": "状态依赖目标协调",
+  "State-Dependent Objective Coordination for End-to-End": "面向端到端平衡与导航的",
+  "Balance and Navigation": "状态依赖目标协调",
   "· Accepted": "· 已接收",
   "A two-wheeled balancing robot must stay upright while moving toward a goal and avoiding obstacles. Balance and navigation share the same wheel-torque inputs, creating competing control demands as the robot’s attitude changes.":
     "双轮平衡机器人需要在朝目标移动和避让障碍物的同时保持直立。平衡与导航共用轮端力矩输入，随着机器人姿态变化，两个目标可能产生相互竞争的控制需求。",
