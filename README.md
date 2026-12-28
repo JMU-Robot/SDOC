@@ -1,8 +1,12 @@
 **English** | [简体中文](README.zh-CN.md)
 
-<h1 align="center">SDOC</h1>
-<h2 align="center">State-Dependent Objective Coordination for<br>End-to-End Balance and Navigation</h2>
-<p align="center">Xuhao Huang · Xitao Xu · Yuxin Zheng · Yunfan Ren · Zheng Gong</p>
+<h1 align="center"><em>State-Dependent Objective Coordination for End-to-End<br>Balance and Navigation</em></h1>
+<h3 align="center"><em>Xuhao Huang<sup>1</sup>, Xitao Xu<sup>2</sup>, Yuxin Zheng<sup>1</sup>, Yunfan Ren<sup>3</sup>, Zheng Gong<sup>1,*</sup></em></h3>
+<p align="center"><em>
+<sup>1</sup> College of Computer Engineering, Jimei University<br>
+<sup>2</sup> Tianfu Jiangxi Laboratory<br>
+<sup>3</sup> Tongji University
+</em></p>
 <p align="center"><strong>IEEE Robotics and Automation Letters (RA-L) · Accepted</strong></p>
 <p align="center"><a href="https://jmu-robot.github.io/SDOC/">Project Website</a> · <a href="https://arxiv.org/abs/2610.29142">Paper</a> · <a href="https://arxiv.org/pdf/2610.29142">PDF</a> · Isaac Sim 4.2.0 · Isaac Lab 1.2.0</p>
 
