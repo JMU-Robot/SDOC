@@ -276,6 +276,16 @@ p + p {
   cursor: zoom-in;
   background: white;
 }
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 16px);
+}
+@media (max-width: 640px) {
+  .demo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .paper-figure img {
   display: block;
   width: 100%;
