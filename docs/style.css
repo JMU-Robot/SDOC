@@ -275,7 +275,6 @@ p + p {
   display: block;
   cursor: zoom-in;
   background: white;
-  border: 1px solid var(--line);
 }
 .paper-figure img {
   display: block;
