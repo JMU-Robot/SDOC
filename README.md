@@ -12,7 +12,7 @@
 
 ## Demonstration
 
-![BalanceBot simulation and hardware experiments](docs/images/fig7.png)
+![BalanceBot simulation and hardware experiments](docs/images/fig7.gif)
 
 Simulation and hardware comparisons in matched layouts, followed by trials with unseen layouts, moving obstacles and external disturbances.
 

@@ -12,7 +12,7 @@
 
 ## 演示
 
-![BalanceBot 仿真与实物实验](docs/images/fig7.png)
+![BalanceBot 仿真与实物实验](docs/images/fig7.gif)
 
 匹配场景下的仿真与实物对比，以及陌生布局、动态障碍物和外部扰动下的实验。
 
