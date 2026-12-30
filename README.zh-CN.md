@@ -12,7 +12,10 @@
 
 ## 演示
 
-![BalanceBot 仿真与实物实验](docs/images/fig7.gif)
+<p align="center">
+<img src="docs/images/demo-a.gif" width="23%" alt="BalanceBot 仿真与实物实验 (a)"> <img src="docs/images/demo-b.gif" width="23%" alt="BalanceBot 仿真与实物实验 (b)"> <img src="docs/images/demo-c.gif" width="23%" alt="BalanceBot 仿真与实物实验 (c)"> <img src="docs/images/demo-d.gif" width="23%" alt="BalanceBot 仿真与实物实验 (d)"><br>
+<img src="docs/images/demo-e.gif" width="23%" alt="BalanceBot 仿真与实物实验 (e)"> <img src="docs/images/demo-f.gif" width="23%" alt="BalanceBot 仿真与实物实验 (f)"> <img src="docs/images/demo-g.gif" width="23%" alt="BalanceBot 仿真与实物实验 (g)"> <img src="docs/images/demo-h.gif" width="23%" alt="BalanceBot 仿真与实物实验 (h)">
+</p>
 
 匹配场景下的仿真与实物对比，以及陌生布局、动态障碍物和外部扰动下的实验。
 

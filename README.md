@@ -12,7 +12,10 @@
 
 ## Demonstration
 
-![BalanceBot simulation and hardware experiments](docs/images/fig7.gif)
+<p align="center">
+<img src="docs/images/demo-a.gif" width="23%" alt="BalanceBot simulation and hardware experiments (a)"> <img src="docs/images/demo-b.gif" width="23%" alt="BalanceBot simulation and hardware experiments (b)"> <img src="docs/images/demo-c.gif" width="23%" alt="BalanceBot simulation and hardware experiments (c)"> <img src="docs/images/demo-d.gif" width="23%" alt="BalanceBot simulation and hardware experiments (d)"><br>
+<img src="docs/images/demo-e.gif" width="23%" alt="BalanceBot simulation and hardware experiments (e)"> <img src="docs/images/demo-f.gif" width="23%" alt="BalanceBot simulation and hardware experiments (f)"> <img src="docs/images/demo-g.gif" width="23%" alt="BalanceBot simulation and hardware experiments (g)"> <img src="docs/images/demo-h.gif" width="23%" alt="BalanceBot simulation and hardware experiments (h)">
+</p>
 
 Simulation and hardware comparisons in matched layouts, followed by trials with unseen layouts, moving obstacles and external disturbances.
 
